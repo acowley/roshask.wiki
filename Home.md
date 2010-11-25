@@ -1,1 +1,3 @@
-Welcome to the roshask wiki!
+Welcome to roshask!
+
+[Installation](http://github.com/acowley/roshask/wiki/Installation)
