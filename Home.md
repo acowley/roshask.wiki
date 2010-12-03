@@ -1,5 +1,5 @@
 Welcome to roshask: the [Haskell](http://www.haskell.org) client library for [ROS](http://www.ros.org).
 
-[Installation](Installation)
+[Installation](http://github.com/acowley/roshask/wiki/Installation)
 
-[Getting Started](Getting-Started)
+[Getting Started](http://github.com/acowley/roshask/wiki/Getting-Started)
