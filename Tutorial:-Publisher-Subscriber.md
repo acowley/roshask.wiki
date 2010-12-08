@@ -4,8 +4,6 @@ Perhaps the most useful place to start is in the creation of two Nodes connected
 
 **Note:** This tutorial is aimed at programmers already somewhat familiar with Haskell, and aims to be specific regarding Haskell idioms and terminology. It is not an introduction to the relevant Haskell concepts. For that, please consult a tutorial such as [[Learn You a Haskell|http://learnyouahaskell.com/]].
 
----
-
 ##Publisher
 
 Let's look at the entire source code for the publisher Node, which we have named `Talker`, before breaking it down into pieces. The purpose of this Node is to publish a string message containing the current time at 1 second intervals.
@@ -62,8 +60,6 @@ Since this function is applied to every value produced by the `Topic` created by
 The final part of constructing a ROS Node is setting up the plumbing: what is our Node's public name, what Topics do we subscribe to, and what Topics do we advertise. We run a Node using the `runNode` function, whose first argument is the public name of the Node. The second argument to `runNode` is a value in the `Node` monad that defines the Topic connections. Our `"talker"` Node doesn't subscribe to any Topics, but it does advertise our `sayHello` Topic with the name `"chatter"`. The `advertise` function takes the name of the Topic to advertise and the Topic itself before returning a unit value in the `Node` monad. Remember that while `sayHello` does produce a `Topic IO S.String`, this `Topic` is produced in the `IO` monad due to the use of the `rateLimiter` function. We need to unwrap the `Topic` from its `IO` wrapper, which is done with the `liftIO` function, here used at the type `IO a -> Node a`. So the expression `advertise "chatter" =<< liftIO sayHello` can be read right-to-left as lifting the `Topic` produced by `sayHello` into the `Node` monad, and feeding it into the second argument of the `advertise` function. 
 
 That completes the Publisher node definition. As usual, explaining all the details of a short Haskell program has taken many words. To see how the `talker` executable is built, see `Examples/PubSub/PubSub.cabal`. To try it yourself, run `cabal install` in the `PubSub` directory, and run `bin/talker` after starting a ROS master server.
-
----
 
 ##Subscriber
 
