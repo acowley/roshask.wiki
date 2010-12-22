@@ -17,6 +17,15 @@ Most software frameworks providing architectural support similar to what ROS pro
 
 The problem with this block of code is that it is hard to give it a descriptive type. The issue is that the publishing *action* effectively has a `void` return type, which makes it extremely difficult to pass around what might otherwise be seen as generators.
 
+Compare that with the corresponding roshask definition (from `Examples/PubSub/src/Talker.hs`),
+```haskell
+    sayHello :: Topic IO S.String
+    sayHello = repeatM (fmap mkMsg getCurrentTime)
+      where mkMsg = S.String . ("Hello world " ++) . show
+```
+
+Here, `sayHello` is a first-class *value* that we can pass to other functions. Not only that, but its type is now descriptive enough that the type checker can ensure that our uses of `sayHello` are type safe.
+
 First-class Plumbing
 ------------------------------
 
