@@ -6,7 +6,7 @@ Depending on who you are, the question of why you might want to use roshask can 
 First-class Topics
 --------------------------
 
-Most software frameworks providing architectural support similar to what ROS provides -- discrete processes or nodes loosely coupled by message-based communication channels -- make the production of messages very opaque. One might write something like this in Python (from a[ROS tutorial](http://www.ros.org/wiki/ROS/Tutorials/WritingPublisherSubscriber%28python%29)):
+Most software frameworks providing architectural support similar to what ROS provides -- discrete processes or nodes loosely coupled by message-based communication channels -- make the production of messages very opaque. One might write something like this in Python (from a [ROS tutorial](http://www.ros.org/wiki/ROS/Tutorials/WritingPublisherSubscriber%28python%29)):
 ```python
   while not rospy.is_shutdown():
     str = "hello world %s"%rospy.get_time()
