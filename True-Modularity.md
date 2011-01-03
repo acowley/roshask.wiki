@@ -26,7 +26,7 @@ Compare that with the corresponding roshask definition (from `Examples/PubSub/sr
 
 Here, `sayHello` is a first-class *value* that we can pass to other functions. Not only that, but its type is now descriptive enough that the type checker can ensure that our uses of `sayHello` are type safe.
 
-The main benefit of being able to pass Topics around as first-class values is that we can now work with operations defined on those values. If we have two Topics whose values should be paired together in some package, we can simply `zip topic1 topic2`.
+The main benefit of being able to pass Topics around as first-class values is that we can now work with operations defined on those values. If we have two Topics whose values should be paired together, we can simply write `everyNew topic1 topic2` to get a new pair of most recent values every time either Topic produces a new value. If we instead had to register a callback function when subscribing to a Topic, we would have to manage the requisite concurrency ourselves.
 
 First-class Plumbing
 ------------------------------
