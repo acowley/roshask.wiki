@@ -33,7 +33,7 @@ First-class Plumbing
 
 The way a Node interfaces with the rest of the world may be thought of as its *plumbing*: there are input pipes, there are output pipes, and they each flow in or out of particular sections of code. This is primarily a **declarative** aspect of ROS component design that is defined almost entirely in terms of `advertise` and `subscribe` parts. By separating this plumbing declaration from any notion of an executable program, these interconnection specifications may be combined with other specifications to build up a larger specification.
 
-Consider the roshask example package `Examples/NodeCompose`. This package nominally defines two nodes: the `telescope` Node that produces images, and the `senseUFO` Node that consumes images. These nodes can each be compiled into their own executables as in `NodeCompose/src/JustSense.hs`,
+Consider the roshask example package `Examples/NodeCompose`. This package nominally defines two nodes: the `telescope` Node that produces images, and the `detectUFO` Node that consumes images. These nodes can each be compiled into their own executables as in `NodeCompose/src/JustScope.hs`,
 ```haskell
     module Main (main) where
     import Ros.Node
