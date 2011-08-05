@@ -40,9 +40,9 @@ Originally we stated that we should output a message including the current time 
 
 ```haskell
   sayHello = Topic $ do threadDelay 1000000
-                           t <- getCurrentTime
-                           let msg = S.String ("Hello world " ++ show t)
-                           return (msg, sayHello)
+                        t <- getCurrentTime
+                        let msg = S.String ("Hello world " ++ show t)
+                        return (msg, sayHello)
 ```
 
 That very specifically says, "Wait for 1 second, get the current time, build up a string message, push it out on our Topic... and repeat." However this specification is brittle and overly narrow. For instance, is sleeping for one second going to cause our messages to actually be produced at 1Hz? Not if the production of our message takes some amount of time, or if the CPU is otherwise busy. We could sleep for 990000 microseconds as a dirty hack, but this is an instance of a more abstract problem of figuring out how long to sleep before performing some action such that the action produces results at no greater than a specified frequency. That abstract problem is solved in the roshask library, so we will use that instead.
