@@ -2,6 +2,7 @@ Creating a Package
 ===
 
 At a command line, go to a directory on your `ROS_PACKAGE_PATH` where you want to create a new package (which we'll call "MyPackage" for the sake of this example) and run the command,
+
     roshask create MyPackage std_msgs
 
 to create a new package, named MyPackage, that depends on the `std_msgs` ROS package. The `create` subcommand of the `roshask` executable will prepare a Haskell project using the `cabal` package management system, along with basic source files in the `src` subdirectory. Please consult the `Examples` directory in the roshask repository for examples of packages and their build systems. If you installed roshask from hackage, you can expand a copy of its source, including the `Examples` directory, by issuing the command `cabal unpack roshask` wherever you want the roshask source.
