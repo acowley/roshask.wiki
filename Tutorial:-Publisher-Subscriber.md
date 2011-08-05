@@ -49,7 +49,7 @@ That very specifically says, "Wait for 1 second, get the current time, build up 
 
 Another problem is that we simply say too much in this definition of `sayHello`, leading to an over-specification with respect to the conceptual ideal of a Topic that simply produces time-based messages. First, the desired update rate is hard-coded into the expression that produces values. What if we would also like to produce time-carrying messages at 10Hz? Would we need a second value almost exactly the same as `sayHello`? We could at least make the time delay a parameter to a `sayHello` function that then produces the desired Topic. But what if we want to use this time-message Topic without giving it a fixed delay? Perhaps we are going to join it with some other Topic, and then we want to limit the rate of that composition of Topics. Baking the notion of rate control into our Topic definition limits our options. Such a detail is an example of letting an orthogonal concern -- what rate the Topic should produce values at -- leak into a cleanly-designed Topic specification.
 
-Second, we have given a name, `t`, to the current time value, and another name `msg` to the `S.String` we are outputting. These names are used in a very limited scope, and are not strictly necessary. The dangers of having unnecessary names include the risk of shadowing names in outer scopes, and causing confusion with convoluted control flow (e.g. a reader thinking, "Now, where did that `t` come from?"). If we can void giving names to values without causing even more confusion, we shall endeavor to do so (yes, this is a matter of style).
+Next, we have given a name, `t`, to the current time value, and another name `msg` to the `S.String` we are outputting. These names are used in a very limited scope, and are not strictly necessary. The dangers of having unnecessary names include the risk of shadowing names in outer scopes, and causing confusion with convoluted control flow (e.g. a reader thinking, "Now, where did that `t` come from?"). If we can void giving names to values without causing even more confusion, we shall endeavor to do so (yes, this is a matter of style).
 
 Now, on to the definition we actually want to use!
 
@@ -61,7 +61,7 @@ Now, on to the definition we actually want to use!
 The main building block of our `Topic` is the Haskell `getCurrentTime` action which we imported from the `Data.Time.Clock` module up in the import section. This value has the type `IO UTCTime`, which means that we can run the action in the `IO` monad to produce a value whose type is `UTCTime`. We turn values of type `UTCTime` into ROS `S.String` message values by lifting a helper function, `mkMsg`, into the `IO` Monad using `fmap`. The `mkMsg` function is used at the type `UTCTime -> S.String`, and is a composition of three parts: 
 
 1. convert the `UTCTime` value into its Haskell `String` representation using `show`
-2. prepend the message with the string `"Hello world"`
+2. prepend the message with the string `"Hello world "`
 3. construct an `S.String` value by feeding the Haskell `String` to the `S.String` data constructor
 
 This gives us a value of type `IO S.String`, which we expand into a `Topic IO S.String` using the `repeatM` function. The `repeatM` function simply runs the given monadic action repeatedly to produce values for a Topic.
