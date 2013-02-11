@@ -8,3 +8,6 @@
 * [[Getting Started|Getting-Started]]
 
 * [[Tutorial: Publisher/Subscriber|Tutorial:-Publisher-Subscriber]]
+
+* Development notes
+  * [[Dynamic Linking|Dynamic-Linking]]
