@@ -19,7 +19,7 @@ main = do
   response <- callService "/add_two_ints" Req.AddTwoIntsRequest{Req.a=10, Req.b=5} :: Response  Res.AddTwoIntsResponse
   print response
 ```
-Here, the `/add_two_ints` service is being called with a request where `a=5` and `b=`5`. The service should send us `15`.
+Here, the `/add_two_ints` service is being called with a request where `a=5` and `b=5`. The service should send us `15`.
 
 `callService` is an IO action that takes the name of the service and a request, and returns either the response or an exception.
 
