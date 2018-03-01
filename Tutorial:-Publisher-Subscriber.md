@@ -4,7 +4,7 @@ Perhaps the most useful place to start is in the creation of two Nodes connected
 
 **Note:** This tutorial is aimed at programmers already somewhat familiar with Haskell, and aims to be specific regarding Haskell idioms and terminology. It is not an introduction to the relevant Haskell concepts. For that, please consult a tutorial such as [[Learn You a Haskell|http://learnyouahaskell.com/]] (which is outstanding).
 
-##Publisher
+## Publisher
 
 Let's look at the entire source code for the publisher Node, which we have named `Talker`, before breaking it down into pieces. The purpose of this Node is to publish a string message containing the current time at 1 second intervals.
 
